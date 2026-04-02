@@ -6,6 +6,7 @@
         <li><a href="/why">Kapēc</a></li>
         <li><a href="/diaries">Dienasgrāmatas</a></li>
         <li><a href="/todos/create">Izveidot uzdevumu</a></li>
+        <li><a href="/diaries/create">Izveidot dienasgrāmatuierakstu</a></li>
     </ul>
 </nav>
 </header>

@@ -14,6 +14,10 @@ Route::get('/why', function () {
 Route::get('/todos', [ToDoController::class, 'index']);
 Route::get('/todos/create', [ToDoController::class, 'create']);
 Route::get('/diaries', [DiariesController::class, 'index']);
+Route::get('/diaries/create', [DiariesController::class, 'create']);
 Route::get('/diaries/{diary}', [DiariesController::class, 'show']);
 Route::get('/todos/{todo}', [ToDoController::class, 'show']);
 Route::post('/todos', [ToDoController::class, 'store']);
+Route::post('/diaries', [DiariesController::class, 'store']);
+Route::get('/todos/{todo}/edit', [ToDoController::class, 'edit']);  
+Route::put('/todos/{todo}', [ToDoController::class, 'update']);

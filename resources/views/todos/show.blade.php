@@ -13,9 +13,12 @@
     {{ $todo->content }}
   </x-slot:title>
   <h1>{{ $todo->content }}</h1>
-</x-layout>
-               
+</x-layout>        
+        <a href="/todos/{{ $todo->id }}/edit">Atjaunot ierakstu</a>
         
+@error("completed")
+  <p>{{ $message }}</p>
+@enderror
         
               
 
