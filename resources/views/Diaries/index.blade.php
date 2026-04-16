@@ -1,8 +1,18 @@
 <x-layout>
-     <h1>Dienasgrāmata</h1>
-            <ul>
-                @foreach ($diaries as $diary)
-                     <li><a href="/diaries/{{ $diary->id }}">{{ $diary->title }}</a></li>
-                 @endforeach
-            </ul>
+    <x-slot:title>Blog</x-slot:title>
+
+    <h1>Blog</h1>
+    <p><a href="/blog/create">Izveidot jaunu ierakstu</a> | <a href="/categories">Kategorijas</a></p>
+
+    <ul>
+        @foreach ($blogs as $blog)
+            <li>
+                <a href="/blog/{{ $blog->id }}">{{ $blog->title }}</a>
+                @if($blog->category)
+                    <span>({{ $blog->category->name }})</span>
+                @endif
+                <small>{{ $blog->comments->count() }} komentāri</small>
+            </li>
+        @endforeach
+    </ul>
 </x-layout>

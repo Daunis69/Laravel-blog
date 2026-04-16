@@ -1,0 +1,175 @@
+:root {
+    color-scheme: dark;
+    color: #eef2ff;
+    font-family: 'Segoe UI', 'Segoe UI Variable', system-ui, sans-serif;
+    background: radial-gradient(circle at top, rgba(77, 112, 255, 0.18), transparent 25%),
+        radial-gradient(circle at right, rgba(163, 203, 255, 0.18), transparent 20%),
+        linear-gradient(180deg, #0f172a 0%, #090b12 100%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+}
+
+body.windows-desktop {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background: radial-gradient(circle at 25% 15%, rgba(163, 203, 255, 0.18), transparent 22%),
+        radial-gradient(circle at 70% 10%, rgba(120, 150, 255, 0.16), transparent 18%),
+        linear-gradient(135deg, #111827 0%, #0f172a 35%, #05111c 100%);
+}
+
+.desktop-shell {
+    width: min(1400px, 100%);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.desktop-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgba(16, 24, 40, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    backdrop-filter: blur(30px);
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.desktop-header {
+    padding: 1.4rem 1.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.desktop-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.desktop-body {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.8rem;
+}
+
+.start-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.start-header {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+}
+
+.start-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.start-app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.start-app:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-cards {
+    display: grid;
+    gap: 1rem;
+}
+
+.nav-card {
+    display: block;
+    padding: 1rem 1.2rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #eef2ff;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-card strong {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+}
+
+.nav-card span {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+.desktop-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    color: #e2e8f0;
+}
+
+.desktop-content > * {
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 1.5rem;
+    backdrop-filter: blur(18px);
+}
+
+.desktop-content h1,
+.desktop-content h2,
+.desktop-content h3 {
+    color: #fff;
+}
+
+.desktop-content a {
+    color: #93c5fd;
+}
+
+@media (max-width: 960px) {
+    .desktop-body {
+        grid-template-columns: 1fr;
+    }
+
+    .desktop-shell {
+        padding: 1rem;
+    }
+}

@@ -1,12 +1,14 @@
-<header>
-<nav>
-    <ul>
-        <li><a href="/">Sākums</a></li>
-        <li><a href="/todos">Visi uzdevumi</a></li>
-        <li><a href="/why">Kapēc</a></li>
-        <li><a href="/diaries">Dienasgrāmatas</a></li>
-        <li><a href="/todos/create">Izveidot uzdevumu</a></li>
-        <li><a href="/diaries/create">Izveidot dienasgrāmatuierakstu</a></li>
-    </ul>
-</nav>
-</header>
+<div class="nav-cards">
+    <a href="/" class="nav-card">
+        <strong>Sākums</strong>
+        <span>Galvenā lapa</span>
+    </a>
+    <a href="/blog" class="nav-card">
+        <strong>Blog</strong>
+        <span>Skatīt ierakstus</span>
+    </a>
+    <a href="/categories" class="nav-card">
+        <strong>Kategorijas</strong>
+        <span>Pārvaldīt tēmas</span>
+    </a>
+</div>

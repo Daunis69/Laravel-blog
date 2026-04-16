@@ -2,31 +2,50 @@
 
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
-use App\Models\Diary;
+use App\Models\Blog;
+use App\Models\Category;
+
 class DiariesController extends Controller
 {
     public function index()
-    {$diaries = Diary::all();
-        return view('diaries.index', compact('diaries'));
-        
+    {
+        $blogs = Blog::with(['category', 'comments'])->get();
+
+        return view('blog.index', compact('blogs'));
     }
-    public function show(Diary $diary){  
-        //  $diaries = Diary::all();
-        return view('diaries.show', compact('diary'));
+
+    public function show(Blog $blog)
+    {
+        $blog->load('category', 'comments');
+
+        return view('blog.show', compact('blog'));
     }
-        public function store(Request $request)
+
+    public function store(Request $request)
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string'],
             'date' => ['required', 'date'],
+            'category_id' => ['required', 'exists:categories,id'],
         ]);
 
-        Diary::create($validated);
-        
-        return redirect('/diaries')->with('success', 'Dienasgrāmatas ieraksts veiksmīgi izveidots!');
+        Blog::create($validated);
+
+        return redirect('/blog')->with('success', 'Blog ieraksts veiksmīgi izveidots!');
     }
-    public function create(){
-        return view('diaries.create');
-}
+
+    public function destroy(Blog $blog)
+    {
+        $blog->delete();
+
+        return redirect('/blog')->with('success', 'Blog ieraksts izdzēsts!');
+    }
+
+    public function create()
+    {
+        $categories = Category::orderBy('name')->get();
+
+        return view('blog.create', compact('categories'));
+    }
 }

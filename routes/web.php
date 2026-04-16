@@ -1,23 +1,20 @@
 <?php
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ToDoController;
-use App\Http\Controllers\DiariesController;
-use App\Http\Controllers\CreateControler;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CategoriesController;
+use App\Http\Controllers\CommentsController;
+
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/why', function () {
-    return view('why');
-});
-
-Route::get('/todos', [ToDoController::class, 'index']);
-Route::get('/todos/create', [ToDoController::class, 'create']);
-Route::get('/diaries', [DiariesController::class, 'index']);
-Route::get('/diaries/create', [DiariesController::class, 'create']);
-Route::get('/diaries/{diary}', [DiariesController::class, 'show']);
-Route::get('/todos/{todo}', [ToDoController::class, 'show']);
-Route::post('/todos', [ToDoController::class, 'store']);
-Route::post('/diaries', [DiariesController::class, 'store']);
-Route::get('/todos/{todo}/edit', [ToDoController::class, 'edit']);  
-Route::put('/todos/{todo}', [ToDoController::class, 'update']);
+Route::get('/blog', [BlogController::class, 'index']);
+Route::get('/blog/create', [BlogController::class, 'create']);
+Route::get('/blog/{blog}', [BlogController::class, 'show']);
+Route::post('/blog', [BlogController::class, 'store']);
+Route::delete('/blog/{blog}', [BlogController::class, 'destroy']);
+Route::post('/blog/{blog}/comments', [CommentsController::class, 'store']);
+Route::get('/categories', [CategoriesController::class, 'index']);
+Route::get('/categories/create', [CategoriesController::class, 'create']);
+Route::get('/categories/{category}', [CategoriesController::class, 'show']);
+Route::post('/categories', [CategoriesController::class, 'store']);
